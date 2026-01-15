@@ -1,0 +1,84 @@
+{
+  "beam": {
+    "b": 150.0,
+    "h": 250.0,
+    "span_L": 3000.0,
+    "end_offset": 100.0,
+    "cover": 25.0,
+    "nfY": 24,
+    "nfZ": 20
+  },
+  "plate": {
+    "t_top": 3.0,
+    "t_side": 3.0,
+    "plate_length": 600.0
+  },
+  "materials": {
+    "fc": 40.0,
+    "fy": 500.0,
+    "fy_plate": 355.0,
+    "Es": 200000.0,
+    "Es_plate": 200000.0,
+    "b_steel": 0.01,
+    "b_plate": 0.01,
+    "R0": 18.0,
+    "cR1": 0.925,
+    "cR2": 0.15,
+    "nu_c": 0.2,
+    "values_type": "nominal",
+    "plate_eps_u": 0.15
+  },
+  "rebar": {
+    "hogging": {
+      "top_layers": [{"n": 2, "dia": 20.0}],
+      "bottom_layers": [{"n": 2, "dia": 10.0}],
+      "length_mm": 1200
+    },
+    "sagging": {
+      "top_layers": [{"n": 2, "dia": 10.0}],
+      "bottom_layers": [{"n": 2, "dia": 20.0}],
+      "length_mm": 1900
+    },
+    "discontinuity": {
+      "bottom_rebar_gap_mm": 80.0,
+      "top_rebar_gap_mm": 0.0
+    }
+  },
+  "connection": {
+    "web_bolts": {
+      "edge_x": 50.0,
+      "pitch_x": 80.0,
+      "gage_y": 100.0,
+      "pattern": [2, 2, 2],
+      "bolt_d_mm": 16.0
+    },
+    "top_anchors": {
+      "edge_x": 60.0,
+      "pitch_x": 120.0,
+      "gage_z": 70.0,
+      "pattern": [2],
+      "bolt_d_mm": 20.0
+    }
+  },
+  "analysis": {
+    "n_elem_per_span": 12,
+    "max_steps": 1000,
+    "dU_mm": -0.15,
+    "target_disp_mm": -50,
+    "tolerance": 0.005,
+    "max_iter": 400,
+    "load_span": "Both",
+    "control_node": "Auto",
+    "guided_loading": true,
+    "geom_transf": "PDelta",
+    "validation_mode": false,
+    "hog_zone_ratio": 0.15,
+    "viz_export": {
+      "enabled": true,
+      "dt": 0.0
+    }
+  },
+  "opensees": {
+    "exe": ""
+  }
+}
